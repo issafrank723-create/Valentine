@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💘</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      max-width: 400px;
+    }
+
+    h1 {
+      color: #e6005c;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d88;
+      color: white;
+      font-size: 20px;
+      padding: 15px 30px;
+    }
+
+    #noBtn {
+      background: #ccc;
+      color: #333;
+      font-size: 18px;
+      padding: 15px 30px;
+    }
+
+    #message {
+      font-size: 24px;
+      color: #e6005c;
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 😍</button>
+      <button id="noBtn">No 🙄</button>
+    </div>
+
+    <div id="message">Yayyy! I knew it! 💕🥰</div>
+  </div>
+
+  <script>
+    let yesSize = 1;
+    let noSize = 1;
+    let noClicks = 0;
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    noBtn.addEventListener("click", () => {
+      noClicks++;
+
+      // Increase YES size
+      yesSize += 0.2;
+      yesBtn.style.transform = `scale(${yesSize})`;
+
+      // Decrease NO size
+      noSize -= 0.15;
+      if (noSize <= 0.3) {
+        noBtn.style.display = "none";
+      } else {
+        noBtn.style.transform = `scale(${noSize})`;
+      }
+
+      // Change text for fun
+      if (noClicks === 2) noBtn.innerText = "Are you sure? 😐";
+      if (noClicks === 3) noBtn.innerText = "Think again 😏";
+      if (noClicks === 4) noBtn.innerText = "Last chance 😬";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.querySelector(".buttons").style.display = "none";
+      message.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
